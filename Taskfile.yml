@@ -46,7 +46,7 @@ tasks:
             for p in pathlib.Path(r).rglob('*'):
                 if p.is_file():
                     t = p.read_text(encoding='utf-8', errors='ignore')
-                    if '—' in t or '–' in t or '@google/genai' in t:
+                    if '--' in t or '-' in t or '@google/genai' in t:
                         bad.append(str(p))
         print('AUDIT FAIL:', bad) if bad else print('AUDIT OK');
         sys.exit(1 if bad else 0)"
