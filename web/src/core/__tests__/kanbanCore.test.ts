@@ -1,3 +1,4 @@
+import type { KanbanCard } from '../types';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -21,7 +22,7 @@ import {
   type KanbanCard,
 } from '../../index';
 
-const vectorsPath = resolve(__dirname, '../../../test_vectors/kanban_vectors.json');
+const vectorsPath = resolve(__dirname, '../../../../test_vectors/kanban_vectors.json');
 const vectors = JSON.parse(readFileSync(vectorsPath, 'utf-8'));
 
 describe('pc_kanban shared test vectors (TS)', () => {
