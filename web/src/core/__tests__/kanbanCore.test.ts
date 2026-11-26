@@ -19,7 +19,7 @@ import {
   serializeBoard,
   type BoardState,
   type KanbanCard,
-} from '../index';
+} from '../../index';
 
 const vectorsPath = resolve(__dirname, '../../../test_vectors/kanban_vectors.json');
 const vectors = JSON.parse(readFileSync(vectorsPath, 'utf-8'));

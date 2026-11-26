@@ -6,7 +6,7 @@ import {
   createCard,
   createDefaultWorkflowBoard,
   type BoardState,
-} from '../index';
+} from '../../index';
 
 function makeBoard(): BoardState {
   return {

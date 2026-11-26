@@ -1,4 +1,4 @@
-library pc_kanban;
+library;
 
 export 'src/core/models.dart';
 export 'src/core/presets.dart';
