@@ -1,0 +1,64 @@
+version: '3'
+
+tasks:
+  default:
+    desc: 'List available tasks'
+    cmds:
+      - task --list
+
+  install:
+    desc: 'Install web and Flutter dependencies (ADR-L0-DX-07)'
+    cmds:
+      - npm --prefix web install
+      - flutter pub get --directory flutter
+
+  fmt:
+    desc: 'Format TypeScript and Dart sources (ADR-L0-DX-07)'
+    cmds:
+      - dart format flutter/lib flutter/test
+
+  lint:
+    desc: 'Typecheck web SDK and analyze Flutter SDK (ADR-L0-DX-07)'
+    cmds:
+      - npm --prefix web run typecheck
+      - bash -c 'cd flutter && flutter analyze'
+
+  test:fast:
+    desc: 'Run Vitest and Flutter unit/widget tests (ADR-L0-DX-07)'
+    cmds:
+      - npm --prefix web test
+      - bash -c 'cd flutter && flutter test'
+
+  test:
+    desc: 'Run full test suites with coverage (ADR-L0-DX-07)'
+    cmds:
+      - npm --prefix web run test:coverage
+      - bash -c 'cd flutter && flutter test'
+
+  audit:
+    desc: 'Verify zero em-dashes/en-dashes and zero forbidden AI SDK imports'
+    cmds:
+      - >
+        python3 -c "import pathlib, sys;
+        roots = ['web/src', 'flutter/lib', 'flutter/test', 'specs', 'test_vectors'];
+        bad = [];
+        for r in roots:
+            for p in pathlib.Path(r).rglob('*'):
+                if p.is_file():
+                    t = p.read_text(encoding='utf-8', errors='ignore')
+                    if '—' in t or '–' in t or '@google/genai' in t:
+                        bad.append(str(p))
+        print('AUDIT FAIL:', bad) if bad else print('AUDIT OK');
+        sys.exit(1 if bad else 0)"
+
+  clean:
+    desc: 'Remove build and test artifacts'
+    cmds:
+      - rm -rf web/dist web/coverage flutter/build flutter/.dart_tool
+
+  ci:
+    desc: 'Run full ADR-L0-DX-07 CI pipeline'
+    cmds:
+      - task: audit
+      - task: lint
+      - task: test:fast

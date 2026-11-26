@@ -1,0 +1,193 @@
+/* Token-driven M3E Kanban styles (zero raw colour literals) */
+
+.pc-kanban-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--pc-bg-canvas);
+  color: var(--pc-text-primary);
+  font-family: var(--font-sans, sans-serif);
+  padding: 12px;
+  border-radius: var(--m3e-shape-lg, 24px);
+}
+
+.pc-kanban-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: var(--pc-bg-surface);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--m3e-shape-md, 16px);
+  padding: 8px 12px;
+}
+
+.pc-kanban-input,
+.pc-kanban-select,
+.pc-kanban-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--m3e-shape-sm, 12px);
+  border: 1px solid var(--pc-border-strong);
+  background: var(--pc-bg-subtle);
+  color: var(--pc-text-primary);
+  font: inherit;
+}
+
+.pc-kanban-btn {
+  cursor: pointer;
+  background: var(--pc-bg-surface);
+}
+
+.pc-kanban-btn--primary {
+  background: var(--pc-accent);
+  color: var(--pc-accent-fg);
+  border-color: var(--pc-accent);
+}
+
+.pc-kanban-btn:focus-visible,
+.pc-kanban-input:focus-visible,
+.pc-kanban-select:focus-visible,
+.pc-kanban-card:focus-visible {
+  outline: 2px solid var(--pc-accent);
+  outline-offset: 2px;
+}
+
+.pc-kanban-swimlane-header {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--pc-text-secondary);
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-kanban-columns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.pc-kanban-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--pc-bg-subtle);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--m3e-shape-md, 16px);
+  padding: 10px;
+  min-height: 220px;
+}
+
+.pc-kanban-column--over {
+  border-color: var(--pc-accent);
+  background: var(--md-state-hover);
+}
+
+.pc-kanban-column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pc-kanban-wip {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: var(--m3e-shape-sm, 12px);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.pc-kanban-wip--full {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.pc-kanban-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: var(--pc-bg-surface);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--m3e-shape-sm, 12px);
+  box-shadow: var(--md-elevation-1);
+  cursor: grab;
+  transition: transform 120ms var(--md-easing-standard, ease);
+}
+
+.pc-kanban-card--active {
+  border-color: var(--pc-accent);
+}
+
+.pc-kanban-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pc-kanban-badge {
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: var(--m3e-shape-sm, 12px);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.pc-kanban-badge--priority-P0 {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  font-weight: 700;
+}
+
+.pc-kanban-badge--accent {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.pc-kanban-badge--warn {
+  border: 1px solid var(--pc-gold);
+  color: var(--pc-text-primary);
+}
+
+.pc-kanban-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--md-state-focus);
+  z-index: 40;
+}
+
+.pc-kanban-dialog {
+  width: min(560px, 92vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--pc-bg-surface);
+  color: var(--pc-text-primary);
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--m3e-shape-lg, 24px);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--md-elevation-3);
+}
+
+.pc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-kanban-card {
+    transition: none;
+  }
+}

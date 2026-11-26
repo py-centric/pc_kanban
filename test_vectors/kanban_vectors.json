@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "xlDecomposition": {
+    "input": {
+      "id": "card-xl-1",
+      "columnId": "backlog",
+      "title": "Build multi-region sync engine",
+      "description": "Large epic needing split",
+      "priority": "P0",
+      "points": 8,
+      "labels": [
+        "ai:human-only"
+      ],
+      "assignees": [
+        {
+          "id": "u-1",
+          "name": "Lindiwe",
+          "kind": "human"
+        }
+      ],
+      "project": "atlas"
+    },
+    "expectedHasNeedsDecomposition": true,
+    "expectedLabels": [
+      "ai:human-only",
+      "needs-decomposition"
+    ]
+  },
+  "moveCases": [
+    {
+      "name": "valid_move_within_wip",
+      "cardId": "c1",
+      "toColumnId": "in_progress",
+      "expectedOk": true,
+      "expectedColumnId": "in_progress",
+      "expectedVersion": 2
+    },
+    {
+      "name": "reject_wip_limit_exceeded",
+      "cardId": "c1",
+      "toColumnId": "in_review",
+      "expectedOk": false,
+      "expectedErrorCode": "wip_limit_exceeded"
+    },
+    {
+      "name": "reject_illegal_transition",
+      "cardId": "c1",
+      "toColumnId": "done",
+      "expectedOk": false,
+      "expectedErrorCode": "illegal_transition"
+    },
+    {
+      "name": "same_column_reorder_ignores_wip",
+      "cardId": "c3",
+      "toColumnId": "in_review",
+      "targetIndex": 0,
+      "expectedOk": true,
+      "expectedColumnId": "in_review"
+    },
+    {
+      "name": "reject_missing_card",
+      "cardId": "does-not-exist",
+      "toColumnId": "in_progress",
+      "expectedOk": false,
+      "expectedErrorCode": "card_not_found"
+    },
+    {
+      "name": "reject_missing_column",
+      "cardId": "c1",
+      "toColumnId": "nonexistent",
+      "expectedOk": false,
+      "expectedErrorCode": "column_not_found"
+    }
+  ],
+  "baseBoard": {
+    "schemaVersion": 1,
+    "config": {
+      "id": "board-vec",
+      "title": "Vector Test Board",
+      "swimlaneKey": "project",
+      "columns": [
+        {
+          "id": "backlog",
+          "title": "Backlog",
+          "wipLimit": null
+        },
+        {
+          "id": "in_progress",
+          "title": "In Progress",
+          "wipLimit": 2
+        },
+        {
+          "id": "in_review",
+          "title": "In Review",
+          "wipLimit": 1
+        },
+        {
+          "id": "done",
+          "title": "Done",
+          "wipLimit": null
+        }
+      ],
+      "allowedTransitions": {
+        "backlog": [
+          "in_progress",
+          "in_review"
+        ],
+        "in_progress": [
+          "backlog",
+          "in_review",
+          "done"
+        ],
+        "in_review": [
+          "in_progress",
+          "done"
+        ],
+        "done": [
+          "in_progress"
+        ]
+      }
+    },
+    "cards": [
+      {
+        "id": "c1",
+        "columnId": "backlog",
+        "title": "Implement WIP guard",
+        "description": "Enforce atomic WIP checks",
+        "priority": "P0",
+        "points": 3,
+        "labels": [
+          "ai:autonomous"
+        ],
+        "assignees": [
+          {
+            "id": "agent-codex",
+            "name": "Codex",
+            "kind": "agent"
+          }
+        ],
+        "project": "kanban",
+        "dueDate": "2026-12-01",
+        "order": 1000,
+        "version": 1,
+        "comments": [
+          {
+            "id": "cm-1",
+            "author": {
+              "id": "agent-codex",
+              "name": "Codex",
+              "kind": "agent"
+            },
+            "body": "Initial draft ready",
+            "createdAt": "2026-11-26T08:00:00Z"
+          }
+        ],
+        "githubIssueNumber": 42
+      },
+      {
+        "id": "c2",
+        "columnId": "in_progress",
+        "title": "Design swimlane headers",
+        "description": "Token-driven swimlane styling",
+        "priority": "P1",
+        "points": 5,
+        "labels": [
+          "ai:hitl"
+        ],
+        "assignees": [
+          {
+            "id": "u-thabo",
+            "name": "Thabo",
+            "kind": "human"
+          }
+        ],
+        "project": "atlas",
+        "dueDate": "2026-12-05",
+        "order": 1000,
+        "version": 1,
+        "comments": [],
+        "githubIssueNumber": null
+      },
+      {
+        "id": "c3",
+        "columnId": "in_review",
+        "title": "Audit keyboard ARIA announcements",
+        "description": "Verify screen reader live regions",
+        "priority": "P2",
+        "points": 2,
+        "labels": [
+          "ai:human-only"
+        ],
+        "assignees": [
+          {
+            "id": "u-lindiwe",
+            "name": "Lindiwe",
+            "kind": "human"
+          }
+        ],
+        "project": "kanban",
+        "dueDate": null,
+        "order": 1000,
+        "version": 1,
+        "comments": [],
+        "githubIssueNumber": 43
+      }
+    ]
+  },
+  "filterCases": [
+    {
+      "name": "query_matches_title_case_insensitive",
+      "filter": {
+        "query": "wip",
+        "priority": "all",
+        "aiLabel": "all",
+        "assigneeId": "all",
+        "project": "all"
+      },
+      "expectedCardIds": [
+        "c1"
+      ]
+    },
+    {
+      "name": "filter_by_ai_label",
+      "filter": {
+        "query": "",
+        "priority": "all",
+        "aiLabel": "ai:hitl",
+        "assigneeId": "all",
+        "project": "all"
+      },
+      "expectedCardIds": [
+        "c2"
+      ]
+    },
+    {
+      "name": "filter_by_project",
+      "filter": {
+        "query": "",
+        "priority": "all",
+        "aiLabel": "all",
+        "assigneeId": "all",
+        "project": "kanban"
+      },
+      "expectedCardIds": [
+        "c1",
+        "c3"
+      ]
+    }
+  ],
+  "githubRoundTrip": {
+    "card": {
+      "id": "gh-101",
+      "columnId": "in_progress",
+      "title": "Migrate readiness tracker to pc_kanban",
+      "description": "Use R0..R4 preset and sync labels.",
+      "priority": "P0",
+      "points": 8,
+      "labels": [
+        "ai:hitl",
+        "needs-decomposition"
+      ],
+      "assignees": [
+        {
+          "id": "dev-1",
+          "name": "dev-1",
+          "kind": "human"
+        },
+        {
+          "id": "bot-triage",
+          "name": "bot-triage",
+          "kind": "agent"
+        }
+      ],
+      "project": "atlas",
+      "dueDate": null,
+      "order": 1000,
+      "version": 1,
+      "comments": [],
+      "githubIssueNumber": 101
+    },
+    "expectedIssueState": "open",
+    "expectedIssueLabelsContains": [
+      "priority:P0",
+      "size:XL",
+      "ai:hitl",
+      "needs-decomposition",
+      "column:in_progress"
+    ],
+    "expectedIssueAssignees": [
+      "dev-1",
+      "agent:bot-triage"
+    ]
+  },
+  "readinessPreset": {
+    "expectedColumnIds": [
+      "R0",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "deprecated"
+    ],
+    "allowedPairs": [
+      [
+        "R0",
+        "R1"
+      ],
+      [
+        "R1",
+        "R2"
+      ],
+      [
+        "R2",
+        "R3"
+      ],
+      [
+        "R3",
+        "R4"
+      ],
+      [
+        "R2",
+        "deprecated"
+      ]
+    ],
+    "disallowedPairs": [
+      [
+        "R0",
+        "R4"
+      ],
+      [
+        "R1",
+        "R3"
+      ],
+      [
+        "deprecated",
+        "R4"
+      ]
+    ]
+  },
+  "keyboardCases": [
+    {
+      "name": "move_focus_right_with_l",
+      "initial": {
+        "columnIndex": 0,
+        "cardIndex": 0,
+        "activeCardId": "c1"
+      },
+      "key": "l",
+      "shiftKey": false,
+      "expectedType": "focus",
+      "expectedColumnIndex": 1,
+      "expectedActiveCardId": "c2"
+    },
+    {
+      "name": "move_card_right_with_shift_arrow",
+      "initial": {
+        "columnIndex": 0,
+        "cardIndex": 0,
+        "activeCardId": "c1"
+      },
+      "key": "ArrowRight",
+      "shiftKey": true,
+      "expectedType": "move_card",
+      "expectedToColumnId": "in_progress"
+    },
+    {
+      "name": "quick_add_with_n",
+      "initial": {
+        "columnIndex": 1,
+        "cardIndex": 0,
+        "activeCardId": "c2"
+      },
+      "key": "n",
+      "shiftKey": false,
+      "expectedType": "quick_add",
+      "expectedColumnId": "in_progress"
+    },
+    {
+      "name": "focus_search_with_slash",
+      "initial": {
+        "columnIndex": 0,
+        "cardIndex": 0,
+        "activeCardId": "c1"
+      },
+      "key": "/",
+      "shiftKey": false,
+      "expectedType": "focus_search"
+    },
+    {
+      "name": "open_card_with_enter",
+      "initial": {
+        "columnIndex": 0,
+        "cardIndex": 0,
+        "activeCardId": "c1"
+      },
+      "key": "Enter",
+      "shiftKey": false,
+      "expectedType": "open_card",
+      "expectedCardId": "c1"
+    }
+  ]
+}
