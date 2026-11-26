@@ -1,3 +1,4 @@
+import type { KanbanCard } from '../types';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -18,7 +19,6 @@ import {
   resolveKeyboardCommand,
   serializeBoard,
   type BoardState,
-  type KanbanCard,
 } from '../../index';
 
 const vectorsPath = resolve(__dirname, '../../../../test_vectors/kanban_vectors.json');
