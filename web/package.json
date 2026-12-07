@@ -2,7 +2,7 @@
   "name": "@pycentric/kanban",
   "version": "0.1.0",
   "description": "Keyboard-first Kanban board engine and accessible React 19 UI kit",
-  "license": "AGPL-3.0-or-later OR LicenseRef-PyCentric-Commercial",
+  "license": "UNLICENSED",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

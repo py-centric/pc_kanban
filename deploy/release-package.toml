@@ -1,0 +1,20 @@
+# Sovereign Private Package Release Manifest (ADR-L0-SEC-01, ADR-L0-DX-07)
+schema_version = "1.0.0"
+
+[package]
+name = "pc-kanban"
+repo = "pc_kanban"
+version = "0.1.0"
+layer = "L2_domain_engines"
+kind = "library"
+languages = ["typescript", "dart"]
+license_posture = "proprietary-commercial"
+
+[registry]
+type = "npm-verdaccio+pub-private"
+url = "http://127.0.0.1:4873/"
+private_only = true
+
+[build]
+pack_cmd = "task ci"
+test_cmd = "task test:fast"

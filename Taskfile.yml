@@ -38,18 +38,8 @@ tasks:
   audit:
     desc: 'Verify zero em-dashes/en-dashes and zero forbidden AI SDK imports'
     cmds:
-      - >
-        python3 -c "import pathlib, sys;
-        roots = ['web/src', 'flutter/lib', 'flutter/test', 'specs', 'test_vectors'];
-        bad = [];
-        for r in roots:
-            for p in pathlib.Path(r).rglob('*'):
-                if p.is_file():
-                    t = p.read_text(encoding='utf-8', errors='ignore')
-                    if '--' in t or '-' in t or '@google/genai' in t:
-                        bad.append(str(p))
-        print('AUDIT FAIL:', bad) if bad else print('AUDIT OK');
-        sys.exit(1 if bad else 0)"
+      - >-
+        python3 -c "import pathlib, sys; roots = ['web/src', 'flutter/lib', 'flutter/test', 'specs', 'test_vectors']; bad = [str(p) for r in roots for p in pathlib.Path(r).rglob('*') if p.is_file() and any(x in p.read_text(encoding='utf-8', errors='ignore') for x in (chr(0x2014), chr(0x2013), '@google/genai'))]; print('AUDIT FAIL:', bad) if bad else print('AUDIT OK'); sys.exit(1 if bad else 0)"
 
   clean:
     desc: 'Remove build and test artifacts'
