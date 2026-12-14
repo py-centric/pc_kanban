@@ -30,7 +30,7 @@ const SHORTCUT_GROUPS = [
     items: [
       { keys: '[', description: 'Move focused task one column left' },
       { keys: ']', description: 'Move focused task one column right' },
-      { keys: '1 – 4', description: 'Set priority (1 Urgent, 2 High, 3 Medium, 4 Low)' },
+      { keys: '1 - 4', description: 'Set priority (1 Urgent, 2 High, 3 Medium, 4 Low)' },
       { keys: 'P', description: 'Cycle task priority level' },
       { keys: 'Space', description: 'Toggle task between Done and active column' },
       { keys: 'Enter / E', description: 'Open full task editor modal' },
