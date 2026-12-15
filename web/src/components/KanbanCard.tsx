@@ -41,7 +41,7 @@ export function KanbanCard({
         <span className={`pc-kanban-badge pc-kanban-badge--priority-${card.priority}`}>
           {card.priority}
         </span>
-        {card.points !== null && (
+        {card.points != null && (
           <span className="pc-kanban-badge">{card.points} pts</span>
         )}
         {needsDecomp && (

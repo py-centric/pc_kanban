@@ -1,4 +1,6 @@
 
+import { useEffect } from 'react';
+
 export interface ShortcutsHelpDialogProps {
   onClose: () => void;
 }
@@ -18,6 +20,14 @@ const SHORTCUTS: Array<[string, string]> = [
 ];
 
 export function ShortcutsHelpDialog({ onClose }: ShortcutsHelpDialogProps) {
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [onClose]);
+
   return (
     <div
       className="pc-kanban-dialog-backdrop"
